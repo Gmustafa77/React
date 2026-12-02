@@ -1,0 +1,74 @@
+/* Base element styles and typography. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+::selection { background: var(--primary-soft-2); }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
+
+/* scrollbars */
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+.icon { flex: 0 0 auto; display: inline-block; vertical-align: middle; }
+
+/* ── markdown typography ───────────────────────────────────────────────────── */
+.stMarkdown, .stCaption { position: relative; min-width: 0; }
+[data-testid="stMarkdownContainer"] { overflow-wrap: anywhere; }
+[data-testid="stMarkdownContainer"] > :first-child { margin-top: 0; }
+[data-testid="stMarkdownContainer"] > :last-child { margin-bottom: 0; }
+[data-testid="stMarkdownContainer"] p { margin: 0 0 0.75rem; }
+[data-testid="stMarkdownContainer"] h1 { font-size: var(--fs-3xl); font-weight: 750; letter-spacing: -0.025em; line-height: 1.2; margin: 0 0 1rem; }
+[data-testid="stMarkdownContainer"] h2 { font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; margin: 1.25rem 0 0.75rem; }
+[data-testid="stMarkdownContainer"] h3 { font-size: var(--fs-xl); font-weight: 680; letter-spacing: -0.015em; line-height: 1.3; margin: 1rem 0 0.6rem; }
+[data-testid="stMarkdownContainer"] h4 { font-size: var(--fs-lg); font-weight: 650; margin: 0.75rem 0 0.5rem; }
+[data-testid="stMarkdownContainer"] h5, [data-testid="stMarkdownContainer"] h6 { font-size: var(--fs-base); font-weight: 650; margin: 0.5rem 0; }
+[data-testid="stMarkdownContainer"] strong { font-weight: 650; }
+[data-testid="stMarkdownContainer"] ul, [data-testid="stMarkdownContainer"] ol { margin: 0 0 0.75rem; padding-left: 1.4rem; }
+[data-testid="stMarkdownContainer"] li { margin: 0.25rem 0; }
+[data-testid="stMarkdownContainer"] li::marker { color: var(--text-3); }
+[data-testid="stMarkdownContainer"] code {
+  font-family: var(--font-mono); font-size: 0.85em; background: var(--surface-3); color: var(--text);
+  padding: 0.12em 0.4em; border-radius: var(--r-xs); border: 1px solid var(--border);
+}
+[data-testid="stMarkdownContainer"] blockquote {
+  margin: 0 0 0.75rem; padding: 0.5rem 1rem; border-left: 3px solid var(--primary); background: var(--primary-soft);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0; color: var(--text-2);
+}
+[data-testid="stMarkdownContainer"] hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+.md-table-wrap { overflow-x: auto; margin: 0 0 1rem; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+[data-testid="stMarkdownContainer"] table { border-collapse: collapse; width: 100%; font-size: var(--fs-md); }
+[data-testid="stMarkdownContainer"] th {
+  background: var(--surface-2); color: var(--text-2); font-weight: 600; font-size: var(--fs-xs); text-transform: uppercase;
+  letter-spacing: 0.04em; text-align: left;
+}
+[data-testid="stMarkdownContainer"] th, [data-testid="stMarkdownContainer"] td { border-bottom: 1px solid var(--border); padding: 0.55rem 0.8rem; vertical-align: top; }
+[data-testid="stMarkdownContainer"] tr:last-child td { border-bottom: none; }
+.caption-text, .stCaption { font-size: var(--fs-sm); color: var(--text-2); line-height: 1.5; }
+.caption-text p { margin-bottom: 0.25rem; }
+.help-dot {
+  display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 0.4rem; border-radius: 50%;
+  font-size: 10px; font-weight: 700; color: var(--text-3); border: 1px solid var(--border-strong); cursor: help; vertical-align: middle;
+}
+.stText { font-family: var(--font-mono); font-size: var(--fs-md); white-space: pre-wrap; color: var(--text); }
+
+@media print {
+  body { background: #fff; }
+}

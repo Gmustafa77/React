@@ -1,0 +1,9 @@
+import exlLogo from "../assets/exl-logo.svg";
+
+export function BrandMark({ size = 34 }) {
+  return (
+    <span className="brand-mark" style={{ height: size, minWidth: size * 1.35 }}>
+      <img src={exlLogo} alt="EXL" style={{ height: size * 0.55, display: "block" }} />
+    </span>
+  );
+}
